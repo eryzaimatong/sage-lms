@@ -38,10 +38,28 @@ New sign-ups always become **students**. To make someone an instructor, run in t
 update public.profiles set role = 'instructor' where id = (select id from auth.users where email = 'teacher@example.edu');
 ```
 
+## Classes and join codes
+
+Students join a section with its class code (My courses → Join a class). Instructors create a class from
+Classes → New class and get a code to share; the code also shows on the course page and its People tab.
+
+The database ships with six demo BSIT 3-1 courses and no instructor:
+
+| Course | Code |
+| --- | --- |
+| COMP 20163 Systems Integration and Architecture | `SIA31A` |
+| INTE 30033 Information Assurance and Security | `IAS31A` |
+| COMP 20133 Web Development | `WEB31A` |
+| COMP 20143 Software Engineering 2 | `SE231A` |
+| COMP 20103 Data Structures and Algorithms | `DSA31A` |
+| ELEC 30013 Technopreneurship | `TEC31A` |
+
+An instructor takes over a demo course by creating a class with the same course code and section name (e.g. `COMP 20163`, `BSIT 3-1`).
+
 ## Build phases
 
 1. **Foundation** — project setup, design tokens, sign in / sign up, roles, app shell, schema with row-level security. ✅
-2. **Courses** — course page with modules, sections, enrollment, announcements.
+2. **Courses** — course page with modules, announcements, people and join codes; create and join classes. ✅
 3. **Slides** — upload `.pptx`/`.pdf`, convert to PDF, in-browser slide viewer with speaker notes.
 4. **Activities** — assignments with file submission, auto-graded quizzes, rubric grading.
 5. **Grades & calendar** — 1.00–5.00 equivalents, GWA, month calendar of deadlines.

@@ -70,10 +70,17 @@ export default async function DashboardPage() {
               ))}
             </div>
           ) : (
-            <EmptyState icon="layers" title={isStudent ? "You're not enrolled in any course yet" : "No classes assigned yet"}>
-              {isStudent
-                ? "Your courses appear here once your instructor or the registrar adds you to a section."
-                : "Sections you handle appear here once the administrator assigns them to you."}
+            <EmptyState icon="layers" title={isStudent ? "You haven't joined a class yet" : "You don't have any classes yet"}>
+              <p>
+                {isStudent
+                  ? "Ask your instructor for the class code, then join from My courses."
+                  : "Create a class to get a code your students can join with."}
+              </p>
+              <div className="mt-4">
+                <ButtonLink href={isStudent ? "/courses" : "/teach/classes/new"} icon={isStudent ? "layers" : "plus"}>
+                  {isStudent ? "Join a class" : "Create a class"}
+                </ButtonLink>
+              </div>
             </EmptyState>
           )}
         </div>
