@@ -7,7 +7,7 @@ import { Card, EmptyState } from "@/components/ui";
 import { requireProfile } from "@/lib/auth";
 import { ACTIVITY_META, MATERIAL_META, getCourseDetail, initials, isOpen, type CourseDetail, type Module } from "@/lib/course";
 import { formatDue } from "@/lib/queries";
-import { AddModuleForm, AnnouncementForm, CopyCode } from "../forms";
+import { AddModuleForm, AnnouncementForm, ClassAccess, RemoveStudentButton } from "../forms";
 
 const TABS = [
   { id: "modules", label: "Modules" },
@@ -186,7 +186,7 @@ function ModuleBlock({ courseId, module: m, index, teaches }: { courseId: string
           const meta = ACTIVITY_META[a.type];
           return (
             <li key={a.id} className="border-t border-line first:border-0">
-              <div className="flex items-center gap-3.5 px-[18px] py-3 pl-[72px] max-sm:pl-[18px]">
+              <Link href={`/activities/${a.id}`} className="flex items-center gap-3.5 px-[18px] py-3 pl-[72px] hover:bg-surface-2 max-sm:pl-[18px]">
                 <span className={`grid size-[34px] flex-none place-items-center rounded-sm ${meta.tint}`}>
                   <Icon name={meta.icon} size={17} />
                 </span>
@@ -194,18 +194,24 @@ function ModuleBlock({ courseId, module: m, index, teaches }: { courseId: string
                   <p className="font-bold leading-snug">{a.title}</p>
                   <p className="text-xs text-ink-3">
                     {meta.label} · {a.points} points{a.due_at ? ` · due ${formatDue(a.due_at)}` : ""}
+                    {teaches && !a.published_at && " · draft"}
                   </p>
                 </div>
-              </div>
+                <Icon name="chevron" size={15} className="ml-auto -rotate-90 text-ink-3" />
+              </Link>
             </li>
           );
         })}
         {items === 0 && <li className="px-[18px] py-3 pl-[72px] text-[13px] text-ink-3 max-sm:pl-[18px]">Nothing in this module yet.</li>}
         {teaches && (
-          <li className="border-t border-line px-[18px] py-2.5 pl-[72px] max-sm:pl-[18px]">
+          <li className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line px-[18px] py-2.5 pl-[72px] max-sm:pl-[18px]">
             <Link href={`/teach/materials?course=${courseId}&module=${m.id}`} className="inline-flex items-center gap-2 text-[13px] font-bold text-jade-strong hover:underline">
               <Icon name="upload" size={15} />
-              Upload slides to this module
+              Upload slides
+            </Link>
+            <Link href={`/teach/activities/new?course=${courseId}&module=${m.id}`} className="inline-flex items-center gap-2 text-[13px] font-bold text-jade-strong hover:underline">
+              <Icon name="plus" size={15} />
+              New activity
             </Link>
           </li>
         )}
@@ -278,12 +284,13 @@ function PeopleTab({ course, teaches }: { course: CourseDetail; teaches: boolean
               <h2 className="text-[17px] font-semibold">
                 {s.name} <span className="ml-1 font-mono text-[13px] font-normal text-ink-3">{people.length} students</span>
               </h2>
-              {teaches && (
-                <div className="flex items-center gap-2 text-[13px] text-ink-2">
-                  Students join with <CopyCode code={s.join_code} />
-                </div>
-              )}
+              {teaches && !s.enrollment_open && <span className="rounded-full bg-gold-soft px-2.5 py-[3px] text-xs font-semibold text-gold">Joining closed</span>}
             </div>
+            {teaches && (
+              <div className="mb-4">
+                <ClassAccess section={s} />
+              </div>
+            )}
             {people.length ? (
               <ul className="flex flex-wrap gap-2">
                 {people.map((p) => (
@@ -293,6 +300,7 @@ function PeopleTab({ course, teaches }: { course: CourseDetail; teaches: boolean
                     </span>
                     {p.full_name}
                     {teaches && p.student_number && <span className="font-mono text-[11px] font-normal text-ink-3">{p.student_number}</span>}
+                    {teaches && <RemoveStudentButton sectionId={s.id} studentId={p.id} name={p.full_name} />}
                   </li>
                 ))}
               </ul>

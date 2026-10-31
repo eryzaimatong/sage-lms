@@ -48,23 +48,6 @@ export async function getMySections(supabase: SupabaseClient, profile: Profile):
     }));
 }
 
-export type UpcomingActivity = { id: string; title: string; type: string; due_at: string; points: number; course: { code: string; title: string } | null };
-
-export async function getUpcomingActivities(supabase: SupabaseClient, days = 7): Promise<UpcomingActivity[]> {
-  const now = new Date();
-  const until = new Date(now.getTime() + days * 86_400_000);
-  const { data } = await supabase
-    .from("activities")
-    .select("id, title, type, due_at, points, course:courses(code, title)")
-    .gte("due_at", now.toISOString())
-    .lte("due_at", until.toISOString())
-    .not("published_at", "is", null)
-    .order("due_at")
-    .limit(6)
-    .returns<UpcomingActivity[]>();
-  return data ?? [];
-}
-
 const MANILA = "Asia/Manila";
 
 export function formatDue(iso: string) {

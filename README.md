@@ -38,10 +38,16 @@ New sign-ups always become **students**. To make someone an instructor, run in t
 update public.profiles set role = 'instructor' where id = (select id from auth.users where email = 'teacher@example.edu');
 ```
 
-## Classes and join codes
+## Classes, codes and passcodes
 
-Students join a section with its class code (My courses → Join a class). Instructors create a class from
-Classes → New class and get a code to share; the code also shows on the course page and its People tab.
+Students join a section with its **class code and passcode** (My courses → Join a class). Instructors set the passcode
+when they create a class (Classes → New class) and manage access from the course's **People** tab:
+
+- change the passcode, get a new class code, or close the class to new students
+- remove a student from a section
+
+Passcodes are stored only as bcrypt hashes in a schema the API can't reach. A wrong code and a wrong passcode get the
+same message, so codes can't be probed, and after 5 wrong tries in 15 minutes an account must wait before trying again.
 
 The database ships with the BSIT 3-1 load for A.Y. 2026–2027, 1st semester, with no instructor yet:
 
@@ -55,7 +61,19 @@ The database ships with the BSIT 3-1 load for A.Y. 2026–2027, 1st semester, wi
 | GEED 006 Art Appreciation/Pagpapahalaga sa Sining | `ART006` |
 | INTE 301 Systems Integration and Architecture 1 | `SIA301` |
 
-An instructor takes over a course by creating a class with the same course code and section name (e.g. `INTE 301`, `BSIT 3-1`).
+The seeded classes share one demo passcode (ask the project owner). An instructor takes over a course by creating a
+class with the same course code and section name (e.g. `INTE 301`, `BSIT 3-1`), which also sets its new passcode.
+
+## Activities and grades
+
+- **Types:** assignment, lab and discussion (file and/or text submission, rubric grading) and quiz (multiple choice,
+  timed, graded on the server — students never receive the answer key until they've submitted).
+- **Students:** Activities list with status filters, turn in / unsubmit until graded, quiz with timer and answer review.
+- **Instructors:** New activity (rubric or quiz questions, sections, due date, late policy, draft or publish),
+  Submissions gradebook, and a grading screen with rubric scores, feedback and "save and next".
+- **Grades:** running percentage per course from graded work, late penalties applied, 1.00–5.00 equivalent and GWA.
+- **Calendar:** month view of due dates and module openings. **Notifications:** announcements, new grades, work due
+  within two days, and (for instructors) newly turned-in work. **Search** covers courses, slides and activities.
 
 ## Slides
 
@@ -72,6 +90,6 @@ Files go straight from the browser to the private `materials` storage bucket; th
 1. **Foundation** — project setup, design tokens, sign in / sign up, roles, app shell, schema with row-level security. ✅
 2. **Courses** — course page with modules, announcements, people and join codes; create and join classes. ✅
 3. **Slides** — upload `.pptx`/`.pdf`, in-browser slide viewer with speaker notes and downloads. ✅
-4. **Activities** — assignments with file submission, auto-graded quizzes, rubric grading.
-5. **Grades & calendar** — 1.00–5.00 equivalents, GWA, month calendar of deadlines.
+4. **Activities** — assignments with file submission, auto-graded quizzes, rubric grading. ✅
+5. **Grades & calendar** — 1.00–5.00 equivalents, GWA, month calendar of deadlines, notifications, search. ✅
 6. **Launch** — demo data, deploy to Vercel, end-to-end check.

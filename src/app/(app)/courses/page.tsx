@@ -39,7 +39,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
       {isStudent && (
         <Card className="grid gap-1.5">
           <h2 className="text-[17px] font-semibold">Join a class</h2>
-          <p className="mb-2 text-[13.5px] text-ink-2">Enter the class code your instructor gave you.</p>
+          <p className="mb-2 text-[13.5px] text-ink-2">Enter the class code and passcode your instructor gave you.</p>
           <JoinClassForm />
         </Card>
       )}

@@ -54,6 +54,7 @@ export type Section = {
   schedule: string | null;
   room: string | null;
   join_code: string;
+  enrollment_open: boolean;
   instructor: { id: string; full_name: string } | null;
 };
 
@@ -91,7 +92,7 @@ export async function getCourseDetail(supabase: SupabaseClient, courseId: string
   const [sections, modules, activities, announcements] = await Promise.all([
     supabase
       .from("sections")
-      .select("id, name, schedule, room, join_code, instructor:profiles!sections_instructor_id_fkey(id, full_name)")
+      .select("id, name, schedule, room, join_code, enrollment_open, instructor:profiles!sections_instructor_id_fkey(id, full_name)")
       .eq("course_id", courseId)
       .order("name")
       .returns<Section[]>(),
