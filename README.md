@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sage LMS
 
-## Getting Started
+A web-based learning management system for courses, in-browser slide decks and activities.
+Built with Next.js (App Router, TypeScript, Tailwind CSS) and Supabase (Postgres, Auth, Storage).
 
-First, run the development server:
+- **Design:** Figma file "Project (2) SIA" — the *Foundations & Components* page holds the tokens and components, and *Screens* holds the click-through prototype. `design/sage-prototype.html` is the original HTML prototype.
+- **Tokens:** `src/app/globals.css` mirrors the Figma "Sage Color" and "Sage Layout" variables.
+
+## Run it locally
 
 ```bash
+npm install
+cp .env.example .env.local   # then add your Supabase URL and anon key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Without Supabase keys the sign-in page loads and explains what's missing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The schema is in `supabase/migrations/`. Apply it to your Supabase project with the Supabase CLI
+(`supabase db push`) or by pasting the file into the SQL editor.
 
-## Learn More
+New sign-ups always become **students**. To make someone an instructor, run in the SQL editor:
 
-To learn more about Next.js, take a look at the following resources:
+```sql
+update public.profiles set role = 'instructor' where id = (select id from auth.users where email = 'teacher@example.edu');
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build phases
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Foundation** — project setup, design tokens, sign in / sign up, roles, app shell, schema with row-level security. ✅
+2. **Courses** — course page with modules, sections, enrollment, announcements.
+3. **Slides** — upload `.pptx`/`.pdf`, convert to PDF, in-browser slide viewer with speaker notes.
+4. **Activities** — assignments with file submission, auto-graded quizzes, rubric grading.
+5. **Grades & calendar** — 1.00–5.00 equivalents, GWA, month calendar of deadlines.
+6. **Launch** — demo data, deploy to Vercel, end-to-end check.
