@@ -43,24 +43,35 @@ update public.profiles set role = 'instructor' where id = (select id from auth.u
 Students join a section with its class code (My courses → Join a class). Instructors create a class from
 Classes → New class and get a code to share; the code also shows on the course page and its People tab.
 
-The database ships with six demo BSIT 3-1 courses and no instructor:
+The database ships with the BSIT 3-1 load for A.Y. 2026–2027, 1st semester, with no instructor yet:
 
 | Course | Code |
 | --- | --- |
-| COMP 20163 Systems Integration and Architecture | `SIA31A` |
-| INTE 30033 Information Assurance and Security | `IAS31A` |
-| COMP 20133 Web Development | `WEB31A` |
-| COMP 20143 Software Engineering 2 | `SE231A` |
-| COMP 20103 Data Structures and Algorithms | `DSA31A` |
-| ELEC 30013 Technopreneurship | `TEC31A` |
+| COMP 015 Fundamentals of Research | `RES015` |
+| COMP 016 Web Development | `WEB016` |
+| COMP 017 Multimedia | `MUL017` |
+| COMP 018 Database Administration | `DBA018` |
+| COMP 034 Introduction to Data Science | `DSC034` |
+| GEED 006 Art Appreciation/Pagpapahalaga sa Sining | `ART006` |
+| INTE 301 Systems Integration and Architecture 1 | `SIA301` |
 
-An instructor takes over a demo course by creating a class with the same course code and section name (e.g. `COMP 20163`, `BSIT 3-1`).
+An instructor takes over a course by creating a class with the same course code and section name (e.g. `INTE 301`, `BSIT 3-1`).
+
+## Slides
+
+Instructors upload `.pptx` or `.pdf` decks from **Materials** (or "Upload slides to this module" on a course page).
+Files go straight from the browser to the private `materials` storage bucket; the viewer gets one-hour signed links.
+
+- **PDF** decks render in Sage's own viewer (pdf.js): thumbnails, ← → keys, full screen, speaker notes, download.
+- **PowerPoint** decks open in Microsoft's Office web viewer, so animations, fonts and layout match PowerPoint.
+  Speaker notes and the slide count are read from the `.pptx` on upload.
+- INTE 301 Lesson 1 uses the demo deck in `public/demo/`.
 
 ## Build phases
 
 1. **Foundation** — project setup, design tokens, sign in / sign up, roles, app shell, schema with row-level security. ✅
 2. **Courses** — course page with modules, announcements, people and join codes; create and join classes. ✅
-3. **Slides** — upload `.pptx`/`.pdf`, convert to PDF, in-browser slide viewer with speaker notes.
+3. **Slides** — upload `.pptx`/`.pdf`, in-browser slide viewer with speaker notes and downloads. ✅
 4. **Activities** — assignments with file submission, auto-graded quizzes, rubric grading.
 5. **Grades & calendar** — 1.00–5.00 equivalents, GWA, month calendar of deadlines.
 6. **Launch** — demo data, deploy to Vercel, end-to-end check.

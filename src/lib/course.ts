@@ -23,6 +23,7 @@ export type Material = {
   kind: MaterialKind;
   title: string;
   url: string | null;
+  storage_path: string | null;
   slide_count: number | null;
   position: number;
   published_at: string | null;
@@ -96,7 +97,7 @@ export async function getCourseDetail(supabase: SupabaseClient, courseId: string
       .returns<Section[]>(),
     supabase
       .from("modules")
-      .select("id, position, title, opens_at, materials(id, kind, title, url, slide_count, position, published_at)")
+      .select("id, position, title, opens_at, materials(id, kind, title, url, storage_path, slide_count, position, published_at)")
       .eq("course_id", courseId)
       .order("position")
       .returns<(Omit<Module, "activities">)[]>(),

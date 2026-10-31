@@ -95,17 +95,15 @@ export default async function DashboardPage() {
           {upcoming.length ? (
             <ul className="grid">
               {upcoming.map((a) => (
-                <li key={a.id} className="flex items-center gap-3 border-t border-line py-3 first:border-0 first:pt-0">
+                <li key={a.id} className="flex items-start gap-3 border-t border-line py-3 first:border-0 first:pt-0">
                   <span className="grid size-[38px] flex-none place-items-center rounded-sm bg-jade-soft text-jade-strong">
                     <Icon name="clipboard" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="grid min-w-0 justify-items-start gap-1">
                     <p className="font-bold leading-tight">{a.title}</p>
                     <p className="text-[12.5px] text-ink-3">{a.course?.title}</p>
-                  </div>
-                  <span className="ml-auto">
                     <StatusChip status="due_soon" label={formatDue(a.due_at)} />
-                  </span>
+                  </div>
                 </li>
               ))}
             </ul>

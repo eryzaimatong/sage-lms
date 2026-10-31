@@ -107,7 +107,7 @@ function ModulesTab({ course, teaches }: { course: CourseDetail; teaches: boolea
         </EmptyState>
       )}
       {course.modules.map((m, i) => (
-        <ModuleBlock key={m.id} module={m} index={i + 1} teaches={teaches} />
+        <ModuleBlock key={m.id} courseId={course.id} module={m} index={i + 1} teaches={teaches} />
       ))}
       {teaches && (
         <Card>
@@ -119,7 +119,7 @@ function ModulesTab({ course, teaches }: { course: CourseDetail; teaches: boolea
   );
 }
 
-function ModuleBlock({ module: m, index, teaches }: { module: Module; index: number; teaches: boolean }) {
+function ModuleBlock({ courseId, module: m, index, teaches }: { courseId: string; module: Module; index: number; teaches: boolean }) {
   const open = isOpen(m.opens_at);
   const items = m.materials.length + m.activities.length;
   return (
@@ -145,8 +145,11 @@ function ModuleBlock({ module: m, index, teaches }: { module: Module; index: num
         {m.materials.map((mat) => {
           const meta = MATERIAL_META[mat.kind];
           const unpublished = !mat.published_at;
+          const hasSlides = mat.kind === "slides" && Boolean(mat.storage_path || mat.url);
           const detail =
-            mat.kind === "slides" ? `${meta.label}${mat.slide_count ? ` · ${mat.slide_count} slides` : ""}` : meta.label;
+            mat.kind === "slides"
+              ? `${meta.label}${mat.slide_count ? ` · ${mat.slide_count} slides` : ""}${hasSlides ? "" : " · file not uploaded yet"}`
+              : meta.label;
           const row = (
             <>
               <span className={`grid size-[34px] flex-none place-items-center rounded-sm ${meta.tint}`}>
@@ -163,7 +166,12 @@ function ModuleBlock({ module: m, index, teaches }: { module: Module; index: num
           );
           return (
             <li key={mat.id} className="border-t border-line first:border-0">
-              {mat.url ? (
+              {hasSlides ? (
+                <Link href={`/courses/${courseId}/materials/${mat.id}`} className="flex items-center gap-3.5 px-[18px] py-3 pl-[72px] hover:bg-surface-2 max-sm:pl-[18px]">
+                  {row}
+                  <Icon name="play" size={14} className="ml-auto text-jade-strong" />
+                </Link>
+              ) : mat.url ? (
                 <a href={mat.url} target="_blank" rel="noreferrer" className="flex items-center gap-3.5 px-[18px] py-3 pl-[72px] hover:bg-surface-2 max-sm:pl-[18px]">
                   {row}
                   <Icon name="link" size={15} className="ml-auto text-ink-3" />
@@ -193,6 +201,14 @@ function ModuleBlock({ module: m, index, teaches }: { module: Module; index: num
           );
         })}
         {items === 0 && <li className="px-[18px] py-3 pl-[72px] text-[13px] text-ink-3 max-sm:pl-[18px]">Nothing in this module yet.</li>}
+        {teaches && (
+          <li className="border-t border-line px-[18px] py-2.5 pl-[72px] max-sm:pl-[18px]">
+            <Link href={`/teach/materials?course=${courseId}&module=${m.id}`} className="inline-flex items-center gap-2 text-[13px] font-bold text-jade-strong hover:underline">
+              <Icon name="upload" size={15} />
+              Upload slides to this module
+            </Link>
+          </li>
+        )}
       </ul>
     </details>
   );
