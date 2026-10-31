@@ -6,6 +6,17 @@ Built with Next.js (App Router, TypeScript, Tailwind CSS) and Supabase (Postgres
 - **Design:** Figma file "Project (2) SIA" — the *Foundations & Components* page holds the tokens and components, and *Screens* holds the click-through prototype. `design/sage-prototype.html` is the original HTML prototype.
 - **Tokens:** `src/app/globals.css` mirrors the Figma "Sage Color" and "Sage Layout" variables.
 
+**Live:** https://sage-lms-cyan.vercel.app (Vercel project `sage-lms`, Supabase project `sage`, region ap-southeast-1)
+
+## Deploy
+
+```bash
+vercel deploy --prod
+```
+
+The Supabase URL and anon key are set as Vercel environment variables for Production, Preview and Development.
+Once the Vercel GitHub app has access to this repo, every push to `main` deploys automatically.
+
 ## Run it locally
 
 ```bash
