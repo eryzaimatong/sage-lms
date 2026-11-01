@@ -14,7 +14,7 @@ export function LoginForm({ next }: { next?: string }) {
     <form action={action} className="grid gap-[18px]">
       <FormMessage error={state.error} />
       {next && <input type="hidden" name="next" value={next} />}
-      <Field id="email" label="Email" type="email" autoComplete="email" required />
+      <Field id="email" label="Email" type="email" autoComplete="email" required defaultValue={state.values?.email} />
       <div className="grid gap-1.5">
         <Field id="password" label="Password" type={show ? "text" : "password"} autoComplete="current-password" required />
         <div className="flex items-center justify-between text-[13px]">

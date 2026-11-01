@@ -67,7 +67,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               ? dueSoon.length
                 ? `You have ${dueSoon.length} ${dueSoon.length === 1 ? "activity" : "activities"} due in the next 7 days.`
                 : "Nothing is due in the next 7 days."
-              : waiting.data?.length
+              : profile.role === "admin" && !sections.length
+                ? "You manage Sage's accounts and instructor invites. Create a class too if you also teach."
+                : waiting.data?.length
                 ? `${waiting.data.length === 6 ? "6+" : waiting.data.length} ${waiting.data.length === 1 ? "submission is" : "submissions are"} waiting to be graded.`
                 : `You teach ${sections.length} ${sections.length === 1 ? "section" : "sections"} this term. Nothing is waiting to be graded.`}
           </p>
@@ -78,7 +80,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
               </ButtonLink>
             ) : (
               <>
-                <ButtonLink href="/teach/submissions" variant="glow">
+                {profile.role === "admin" && (
+                  <ButtonLink href="/admin" variant="glow" icon="shield">
+                    Open Administration
+                  </ButtonLink>
+                )}
+                <ButtonLink href="/teach/submissions" variant={profile.role === "admin" ? "secondary" : "glow"}>
                   Review submissions
                 </ButtonLink>
                 <Link href="/teach/materials" className="inline-flex items-center gap-2 rounded-sm border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold hover:bg-white/20">
