@@ -32,7 +32,14 @@ Open http://localhost:3000. Without Supabase keys the sign-in page loads and exp
 The schema is in `supabase/migrations/`. Apply it to your Supabase project with the Supabase CLI
 (`supabase db push`) or by pasting the file into the SQL editor.
 
-New sign-ups always become **students**. To make someone an instructor, run in the SQL editor:
+New sign-ups become **students** unless their email is on the instructor invite list. To invite faculty, run in the
+SQL editor before they sign up:
+
+```sql
+insert into private.instructor_invites (email) values ('teacher@example.edu');
+```
+
+For someone who already has an account:
 
 ```sql
 update public.profiles set role = 'instructor' where id = (select id from auth.users where email = 'teacher@example.edu');
