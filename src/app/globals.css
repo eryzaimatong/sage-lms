@@ -12,21 +12,21 @@
   --line-2: #c9d6d3;
   --ink: #13202b;
   --ink-2: #4a5866;
-  --ink-3: #7a8794;
+  --ink-3: #5f6b77;
   --night-ink: #e6eef0;
   --night-ink-2: #8d9ba8;
   --on-accent: #ffffff;
-  --jade: #0e9f86;
-  --jade-strong: #0a8370;
+  --jade: #087c68;
+  --jade-strong: #066756;
   --jade-soft: #dcf5ee;
   --jade-glow: #4df0cf;
   --sash: #5b3f94;
   --sash-soft: #ece6f7;
-  --gold: #b57f1f;
+  --gold: #8c5f0e;
   --gold-soft: #fbf0da;
-  --red: #d93644;
+  --red: #b42330;
   --red-soft: #fce4e6;
-  --blue: #2c6fa8;
+  --blue: #245f91;
   --blue-soft: #e1eef8;
   --shadow-card: 0 1px 2px rgb(16 25 36 / 0.05), 0 8px 24px -12px rgb(16 25 36 / 0.14);
 }
@@ -42,7 +42,7 @@
     --line-2: #2e3f50;
     --ink: #e7eef0;
     --ink-2: #a8b5bf;
-    --ink-3: #74828e;
+    --ink-3: #8593a0;
     --on-accent: #05221d;
     --jade: #33d3b3;
     --jade-strong: #5be4c8;
@@ -70,7 +70,7 @@
   --line-2: #2e3f50;
   --ink: #e7eef0;
   --ink-2: #a8b5bf;
-  --ink-3: #74828e;
+  --ink-3: #8593a0;
   --on-accent: #05221d;
   --jade: #33d3b3;
   --jade-strong: #5be4c8;

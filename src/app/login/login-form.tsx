@@ -1,18 +1,32 @@
 "use client";
 
-import { useActionState } from "react";
+import Link from "next/link";
+import { useActionState, useState } from "react";
 import { Field, FormMessage } from "@/components/auth-shell";
 import { Button } from "@/components/ui";
 import { signIn, type AuthState } from "./actions";
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(signIn, {});
+  const [show, setShow] = useState(false);
 
   return (
     <form action={action} className="grid gap-[18px]">
       <FormMessage error={state.error} />
-      <Field id="email" label="Campus email" type="email" autoComplete="email" required />
-      <Field id="password" label="Password" type="password" autoComplete="current-password" required />
+      {next && <input type="hidden" name="next" value={next} />}
+      <Field id="email" label="Email" type="email" autoComplete="email" required />
+      <div className="grid gap-1.5">
+        <Field id="password" label="Password" type={show ? "text" : "password"} autoComplete="current-password" required />
+        <div className="flex items-center justify-between text-[13px]">
+          <label className="flex items-center gap-2 text-ink-2">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} className="size-4 accent-[var(--jade)]" />
+            Show password
+          </label>
+          <Link href="/forgot-password" className="font-bold text-jade-strong hover:underline">
+            Forgot password?
+          </Link>
+        </div>
+      </div>
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Signing in…" : "Sign in"}
       </Button>

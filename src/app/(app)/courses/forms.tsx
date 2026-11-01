@@ -7,6 +7,9 @@ import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui";
 import {
   addModule,
+  deleteAnnouncement,
+  deleteModule,
+  renameModule,
   createClass,
   joinClass,
   postAnnouncement,
@@ -218,5 +221,81 @@ export function CopyCode({ code }: { code: string }) {
         {copied ? "Copied" : <Icon name="copy" size={14} />}
       </span>
     </button>
+  );
+}
+
+/** Rename or delete a module, inline under its contents. */
+export function ModuleTools({ moduleId, title }: { moduleId: string; title: string }) {
+  const [mode, setMode] = useState<"idle" | "rename" | "delete">("idle");
+  const [value, setValue] = useState(title);
+  const [msg, setMsg] = useState<FormState>({});
+  const [busy, start] = useTransition();
+  const run = (fn: () => Promise<FormState>) =>
+    start(async () => {
+      const r = await fn();
+      setMsg(r);
+      if (!r.error) setMode("idle");
+    });
+
+  if (mode === "rename")
+    return (
+      <span className="flex flex-wrap items-center gap-2">
+        <input
+          aria-label="Module title"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          className="rounded-sm border border-line-2 bg-surface px-2.5 py-1.5 text-[13px] outline-none focus:border-jade"
+        />
+        <button type="button" disabled={busy} onClick={() => run(() => renameModule(moduleId, value))} className="text-[13px] font-bold text-jade-strong">
+          Save
+        </button>
+        <button type="button" onClick={() => setMode("idle")} className="text-[13px] text-ink-3">
+          Cancel
+        </button>
+      </span>
+    );
+  if (mode === "delete")
+    return (
+      <span className="flex flex-wrap items-center gap-2 text-[13px]">
+        Delete this module?
+        <button type="button" disabled={busy} onClick={() => run(() => deleteModule(moduleId))} className="font-bold text-red">
+          {busy ? "Deleting…" : "Delete"}
+        </button>
+        <button type="button" onClick={() => setMode("idle")} className="text-ink-3">
+          Keep
+        </button>
+      </span>
+    );
+  return (
+    <span className="flex flex-wrap items-center gap-3 text-[13px]">
+      <button type="button" onClick={() => setMode("rename")} className="inline-flex items-center gap-1.5 font-semibold text-ink-3 hover:text-ink">
+        <Icon name="pen" size={14} /> Rename
+      </button>
+      <button type="button" onClick={() => setMode("delete")} className="inline-flex items-center gap-1.5 font-semibold text-ink-3 hover:text-red">
+        <Icon name="trash" size={14} /> Delete
+      </button>
+      {msg.error && <span className="text-red">{msg.error}</span>}
+    </span>
+  );
+}
+
+export function DeleteAnnouncementButton({ id }: { id: string }) {
+  const [confirming, setConfirming] = useState(false);
+  const [busy, start] = useTransition();
+  if (!confirming)
+    return (
+      <button type="button" onClick={() => setConfirming(true)} className="text-xs font-semibold text-ink-3 hover:text-red">
+        Delete
+      </button>
+    );
+  return (
+    <span className="flex items-center gap-2 text-xs">
+      <button type="button" disabled={busy} onClick={() => start(async () => void (await deleteAnnouncement(id)))} className="font-bold text-red">
+        {busy ? "Deleting…" : "Delete for everyone"}
+      </button>
+      <button type="button" onClick={() => setConfirming(false)} className="text-ink-3">
+        Keep
+      </button>
+    </span>
   );
 }

@@ -125,7 +125,7 @@ export default async function GradesPage() {
           </div>
           <p className="text-[12.5px] text-ink-3">
             Equivalents use the 1.00–5.00 scale: 97–100 = 1.00, 94–96 = 1.25, 91–93 = 1.50, 88–90 = 1.75, 85–87 = 2.00, 82–84 = 2.25, 79–81 = 2.50, 76–78 = 2.75, 75 = 3.00, below 75 =
-            5.00. Late penalties are already applied. Final grades come from your instructors and the Registrar.
+            5.00. Late penalties are already applied. Only graded work counts; missing work counts once your instructor records a grade for it. Final grades come from your instructors and the Registrar.
           </p>
         </>
       )}

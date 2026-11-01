@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/icon";
-import { ButtonLink, EmptyState, PageHeader, StatusChip } from "@/components/ui";
+import { ButtonLink, EmptyState, PageHeader, StatusChip, buttonClass } from "@/components/ui";
 import { applyLatePenalty, daysLate, statusOf } from "@/lib/activities";
 import { requireProfile } from "@/lib/auth";
 import { ACTIVITY_META, initials } from "@/lib/course";
@@ -111,9 +111,15 @@ export default async function SubmissionsPage({ searchParams }: { searchParams: 
         title={activity.title}
         description={`${activity.course?.code} · ${meta.label} · ${activity.points} points${activity.due_at ? ` · due ${formatDue(activity.due_at)}` : ""}`}
         actions={
-          <ButtonLink href={`/activities/${activity.id}`} variant="secondary">
-            View activity
-          </ButtonLink>
+          <div className="flex flex-wrap gap-2">
+            <a href={`/teach/submissions/export?activity=${activity.id}`} className={buttonClass("secondary")}>
+              <Icon name="download" size={16} />
+              Download CSV
+            </a>
+            <ButtonLink href={`/activities/${activity.id}`} variant="secondary">
+              View activity
+            </ButtonLink>
+          </div>
         }
       />
       {roster.length ? (

@@ -32,18 +32,25 @@ Open http://localhost:3000. Without Supabase keys the sign-in page loads and exp
 The schema is in `supabase/migrations/`. Apply it to your Supabase project with the Supabase CLI
 (`supabase db push`) or by pasting the file into the SQL editor.
 
-New sign-ups become **students** unless their email is on the instructor invite list. To invite faculty, run in the
-SQL editor before they sign up:
+## Roles and administration
+
+New sign-ups become **students** unless their email is on the invite list. Administrators manage invites and roles
+from **Administration** in the app. The first administrator has to be set once in the SQL editor:
 
 ```sql
-insert into private.instructor_invites (email) values ('teacher@example.edu');
+-- before they sign up
+insert into private.instructor_invites (email, role) values ('admin@example.edu', 'admin');
+-- or for an existing account
+update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'admin@example.edu');
 ```
 
-For someone who already has an account:
+## Supabase settings checklist
 
-```sql
-update public.profiles set role = 'instructor' where id = (select id from auth.users where email = 'teacher@example.edu');
-```
+- Authentication → URL Configuration: **Site URL** = the live URL; add it and `http://localhost:3000/**` to **Redirect URLs**.
+- Authentication → Email: built-in email is rate-limited; turn off **Confirm email** for demos or add custom SMTP.
+- Authentication → Passwords: turn on leaked password protection if your plan allows.
+
+See [`docs/qa-report.md`](docs/qa-report.md) for the full QA review.
 
 ## Classes, codes and passcodes
 

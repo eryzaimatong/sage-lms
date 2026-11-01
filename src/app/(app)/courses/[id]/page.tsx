@@ -7,7 +7,7 @@ import { Card, EmptyState } from "@/components/ui";
 import { requireProfile } from "@/lib/auth";
 import { ACTIVITY_META, MATERIAL_META, getCourseDetail, initials, isOpen, type CourseDetail, type Module } from "@/lib/course";
 import { formatDue } from "@/lib/queries";
-import { AddModuleForm, AnnouncementForm, ClassAccess, RemoveStudentButton } from "../forms";
+import { AddModuleForm, AnnouncementForm, ClassAccess, DeleteAnnouncementButton, ModuleTools, RemoveStudentButton } from "../forms";
 
 const TABS = [
   { id: "modules", label: "Modules" },
@@ -213,6 +213,9 @@ function ModuleBlock({ courseId, module: m, index, teaches }: { courseId: string
               <Icon name="plus" size={15} />
               New activity
             </Link>
+            <span className="ml-auto">
+              <ModuleTools moduleId={m.id} title={m.title} />
+            </span>
           </li>
         )}
       </ul>
@@ -246,6 +249,11 @@ function AnnouncementsTab({ course, teaches }: { course: CourseDetail; teaches: 
                   {a.section_id && ` · ${course.sections.find((s) => s.id === a.section_id)?.name ?? "one section"}`}
                 </p>
               </div>
+              {teaches && (
+                <span className="ml-auto flex-none">
+                  <DeleteAnnouncementButton id={a.id} />
+                </span>
+              )}
             </article>
           ))}
         </Card>

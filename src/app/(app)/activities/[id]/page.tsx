@@ -219,6 +219,9 @@ export default async function ActivityPage({ params }: { params: Promise<{ id: s
               <ButtonLink href={`/teach/submissions?activity=${a.id}`} icon="inbox">
                 Open gradebook
               </ButtonLink>
+              <ButtonLink href={`/teach/activities/${a.id}/edit`} variant="secondary" icon="pen">
+                Edit or delete
+              </ButtonLink>
               <PublishToggle activityId={a.id} published={Boolean(a.published_at)} />
             </Card>
           ) : isQuiz ? (

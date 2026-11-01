@@ -142,3 +142,35 @@ export async function addModule(_prev: FormState, formData: FormData): Promise<F
   revalidatePath(`/courses/${courseId}`);
   return { notice: `Added “${title}”.` };
 }
+
+/* ---------------------------------------------------------------- course content edits (instructors) */
+
+export async function renameModule(moduleId: string, title: string): Promise<FormState> {
+  const clean = title.trim();
+  if (!clean) return { error: "Module titles can't be empty." };
+  const { supabase } = await requireProfile();
+  const { data, error } = await supabase.from("modules").update({ title: clean }).eq("id", moduleId).select("course_id").maybeSingle<{ course_id: string }>();
+  if (error || !data) return { error: "Only this course's instructor can rename modules." };
+  revalidatePath(`/courses/${data.course_id}`);
+  return { notice: "Module renamed." };
+}
+
+/** Deletes an empty module. Modules with slides or readings must be emptied first so nothing is lost by accident. */
+export async function deleteModule(moduleId: string): Promise<FormState> {
+  const { supabase } = await requireProfile();
+  const { count } = await supabase.from("materials").select("id", { count: "exact", head: true }).eq("module_id", moduleId);
+  if (count) return { error: "Remove this module's slides and readings first." };
+  const { data, error } = await supabase.from("modules").delete().eq("id", moduleId).select("course_id").maybeSingle<{ course_id: string }>();
+  if (error || !data) return { error: "Only this course's instructor can delete modules." };
+  revalidatePath(`/courses/${data.course_id}`);
+  return { notice: "Module deleted. Its activities are kept, outside any module." };
+}
+
+export async function deleteAnnouncement(announcementId: string): Promise<FormState> {
+  const { supabase } = await requireProfile();
+  const { data, error } = await supabase.from("announcements").delete().eq("id", announcementId).select("course_id").maybeSingle<{ course_id: string }>();
+  if (error || !data) return { error: "Only this course's instructor can delete announcements." };
+  revalidatePath(`/courses/${data.course_id}`);
+  revalidatePath("/dashboard");
+  return { notice: "Announcement deleted." };
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Notice } from "@/lib/notifications";
 import { Icon } from "./icon";
 import { NotificationBell } from "./notification-bell";
@@ -22,7 +23,11 @@ export function TopBar({ name, subtitle, notices }: { name: string; subtitle: st
       </form>
       <div className="ml-auto flex items-center gap-2.5">
         <NotificationBell notices={notices} />
-        <div className="flex items-center gap-2.5 rounded-sm border border-line bg-surface py-1 pl-1 pr-3">
+        <Link
+          href="/settings"
+          aria-label={`${name}, open settings`}
+          className="flex items-center gap-2.5 rounded-sm border border-line bg-surface py-1 pl-1 pr-3 hover:border-line-2"
+        >
           <span className="grid size-[34px] place-items-center rounded-sm bg-gradient-to-br from-[#1fb89a] to-[#5b3f94] text-[13px] font-bold text-white">
             {initials || "?"}
           </span>
@@ -30,7 +35,7 @@ export function TopBar({ name, subtitle, notices }: { name: string; subtitle: st
             <b className="block text-[13px] leading-tight">{name}</b>
             <span className="text-[11.5px] text-ink-3">{subtitle}</span>
           </span>
-        </div>
+        </Link>
       </div>
     </header>
   );

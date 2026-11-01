@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuthShell } from "@/components/auth-shell";
+import { AuthShell, FormMessage } from "@/components/auth-shell";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function LoginPage() {
+const MESSAGES: Record<string, string> = {
+  link: "That link expired or was already used. Sign in, or request a new password reset link.",
+  profile: "Your account is missing its Sage profile. Ask the administrator to check it.",
+};
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
+  const { error, next } = await searchParams;
   return (
     <AuthShell>
       <div>
@@ -19,7 +25,9 @@ export default function LoginPage() {
           <code className="font-mono">.env.local</code> and add the Supabase project URL and anon key.
         </p>
       )}
-      <LoginForm />
+      {error && MESSAGES[error] && <FormMessage error={MESSAGES[error]} />}
+      {next && !error && <p className="rounded-sm bg-surface-2 px-3 py-2.5 text-[13px] text-ink-2">Sign in to continue to that page.</p>}
+      <LoginForm next={next} />
       <p className="text-center text-[13px] text-ink-2">
         New to Sage?{" "}
         <Link href="/signup" className="font-bold text-jade-strong hover:underline">

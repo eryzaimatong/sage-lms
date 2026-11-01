@@ -37,9 +37,32 @@ export function SignupForm() {
 
       <FormMessage error={state.error} notice={state.notice} />
       <Field id="full_name" label="Full name" autoComplete="name" required />
-      {!instructor && <Field id="student_number" label="Student number" placeholder="2024-01494-MN-0" />}
+      {!instructor && (
+        <Field
+          id="student_number"
+          label="Student number"
+          placeholder="2024-01494-MN-0"
+          required
+          pattern="\d{4}-\d{5}-[A-Za-z]{2}-\d"
+          title="Format: 2024-01494-MN-0"
+          autoComplete="off"
+        />
+      )}
       <Field id="email" label={instructor ? "Faculty email" : "Campus email"} type="email" autoComplete="email" required />
-      <Field id="password" label="Password" type="password" autoComplete="new-password" minLength={8} required />
+      <div className="grid gap-1.5">
+        <Field id="password" label="Password" type="password" autoComplete="new-password" minLength={8} required />
+        <p className="text-xs text-ink-3">At least 8 characters, with a letter and a number.</p>
+      </div>
+      <label className="flex items-start gap-2.5 text-[13px] text-ink-2">
+        <input type="checkbox" name="consent" required className="mt-0.5 size-4 flex-none accent-[var(--jade)]" />
+        <span>
+          I agree to the{" "}
+          <a href="/privacy" target="_blank" className="font-bold text-jade-strong hover:underline">
+            privacy notice
+          </a>{" "}
+          and allow Sage to process my name, {instructor ? "" : "student number, "}email and coursework for my classes.
+        </span>
+      </label>
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Creating account…" : instructor ? "Create instructor account" : "Create student account"}
       </Button>

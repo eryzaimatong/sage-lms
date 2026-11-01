@@ -71,6 +71,16 @@ export function Sidebar({ role, badges = {} }: { role: Role; badges?: Record<str
         </nav>
 
         <div className="mt-auto grid gap-0.5 pt-3">
+          <Link
+            href="/settings"
+            aria-current={pathname.startsWith("/settings") ? "page" : undefined}
+            className={`flex items-center gap-3 rounded-sm px-3 py-2.5 font-semibold ${
+              pathname.startsWith("/settings") ? "bg-glow/15 text-white" : "text-night-ink-2 hover:bg-night-2 hover:text-white"
+            }`}
+          >
+            <Icon name="settings" />
+            Settings
+          </Link>
           <ThemeToggle />
           <form action={signOut}>
             <button

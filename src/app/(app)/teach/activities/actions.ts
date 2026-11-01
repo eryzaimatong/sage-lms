@@ -114,3 +114,62 @@ export async function setPublished(activityId: string, publish: boolean): Promis
   revalidatePath(`/courses/${data.course_id}`);
   return {};
 }
+
+export type EditActivity = {
+  id: string;
+  title: string;
+  instructions: string;
+  moduleId: string | null;
+  dueAt: string;
+  latePenalty: number;
+  timeLimit: number | null;
+};
+
+/** Edits an activity's details. Points, rubric and quiz questions stay as they are so existing grades remain valid. */
+export async function updateActivity(input: EditActivity): Promise<{ error?: string }> {
+  const { supabase } = await requireProfile();
+  const title = input.title.trim();
+  if (!title) return { error: "Give the activity a title." };
+  if (input.timeLimit != null && (input.timeLimit < 1 || input.timeLimit > 240)) return { error: "Time limits are 1 to 240 minutes." };
+
+  const { data, error } = await supabase
+    .from("activities")
+    .update({
+      title,
+      instructions: input.instructions.trim() || null,
+      module_id: input.moduleId || null,
+      due_at: input.dueAt ? pht(input.dueAt) : null,
+      late_penalty_per_day: Math.min(100, Math.max(0, input.latePenalty)),
+      time_limit_minutes: input.timeLimit,
+    })
+    .eq("id", input.id)
+    .select("course_id")
+    .maybeSingle<{ course_id: string }>();
+  if (error || !data) return { error: "Only this course's instructor can edit it." };
+
+  revalidatePath(`/activities/${input.id}`);
+  revalidatePath(`/courses/${data.course_id}`);
+  revalidatePath("/teach/submissions");
+  return {};
+}
+
+/** Deletes an activity with all its submissions, grades and uploaded files. */
+export async function deleteActivity(activityId: string): Promise<{ error?: string; courseId?: string }> {
+  const { supabase } = await requireProfile();
+  const { data: act } = await supabase.from("activities").select("course_id").eq("id", activityId).maybeSingle<{ course_id: string }>();
+  if (!act) return { error: "That activity was already deleted." };
+
+  const { data: files } = await supabase
+    .from("submission_files")
+    .select("storage_path, submission:submissions!inner(activity_id)")
+    .eq("submission.activity_id", activityId)
+    .returns<{ storage_path: string }[]>();
+
+  const { error, count } = await supabase.from("activities").delete({ count: "exact" }).eq("id", activityId);
+  if (error || !count) return { error: "Only this course's instructor can delete it." };
+  if (files?.length) await supabase.storage.from("submissions").remove(files.map((f) => f.storage_path));
+
+  revalidatePath(`/courses/${act.course_id}`);
+  revalidatePath("/teach/submissions");
+  return { courseId: act.course_id };
+}

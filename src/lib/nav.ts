@@ -29,5 +29,7 @@ export const NAV: Record<"student" | "instructor", { section: string; items: Nav
 };
 
 export function navFor(role: Role) {
-  return role === "student" ? NAV.student : NAV.instructor;
+  if (role === "student") return NAV.student;
+  if (role === "admin") return { section: "Teach & manage", items: [...NAV.instructor.items, { href: "/admin", label: "Administration", icon: "shield" as const }] };
+  return NAV.instructor;
 }

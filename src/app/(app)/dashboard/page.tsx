@@ -15,7 +15,8 @@ const WEEK = 7 * 86_400_000;
 type Waiting = { id: string; submitted_at: string; student: { id: string; full_name: string } | null; activity: { id: string; title: string; course: { code: string } | null } | null };
 type Post = { id: string; body: string; created_at: string; course: { id: string; code: string } | null; author: { full_name: string } | null };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
+  const { notice } = await searchParams;
   const { supabase, profile } = await requireProfile();
   const isStudent = profile.role === "student";
   const firstName = profile.full_name.split(" ")[0];
@@ -47,6 +48,11 @@ export default async function DashboardPage() {
 
   return (
     <>
+      {notice === "password" && (
+        <p role="status" className="rounded-sm bg-jade-soft px-4 py-3 text-[13.5px] font-semibold text-jade-strong">
+          Your password was updated. Use it the next time you sign in.
+        </p>
+      )}
       <section className="relative flex min-h-[200px] items-center overflow-hidden rounded-lg bg-[radial-gradient(90%_140%_at_85%_50%,#16443F_0%,#112530_45%,#101924_100%)] px-8 py-[30px] text-white max-sm:px-5">
         <HeroArt />
         <div className="relative max-w-[520px]">
