@@ -11,7 +11,7 @@ export default function LoginPage() {
     <AuthShell>
       <div>
         <h2 className="text-[28px] font-semibold">Sign in</h2>
-        <p className="text-ink-2">Use your campus account to continue.</p>
+        <p className="text-ink-2">Students and instructors both sign in here. Sage opens the right view for your account.</p>
       </div>
       {!hasSupabaseEnv && (
         <p className="rounded-sm border border-gold/40 bg-gold-soft px-3 py-2.5 text-[13px] text-gold">
@@ -23,7 +23,7 @@ export default function LoginPage() {
       <p className="text-center text-[13px] text-ink-2">
         New to Sage?{" "}
         <Link href="/signup" className="font-bold text-jade-strong hover:underline">
-          Create a student account
+          Create an account
         </Link>
       </p>
     </AuthShell>
