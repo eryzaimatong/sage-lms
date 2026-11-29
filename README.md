@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner-dark.svg">
+  <img src="assets/readme/banner-light.svg" alt="Sage. Next.js · TypeScript · Supabase · Playwright. one place for the whole class" width="100%">
+</picture>
+
 # Sage
 
 Sage is a web-based learning management system for college classes. Instructors publish slides, quizzes and assignments by module. Students join a class with a code and a passcode, read the slides in the browser, take timed quizzes, turn in work and follow their running grades. Administrators control who can sign up as an instructor.
