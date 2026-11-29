@@ -106,8 +106,8 @@ function ModulesTab({ course, teaches }: { course: CourseDetail; teaches: boolea
           Your instructor hasn&apos;t posted any lessons for this course yet.
         </EmptyState>
       )}
-      {course.modules.map((m, i) => (
-        <ModuleBlock key={m.id} courseId={course.id} module={m} index={i + 1} teaches={teaches} />
+      {course.modules.map((m) => (
+        <ModuleBlock key={m.id} courseId={course.id} module={m} teaches={teaches} />
       ))}
       {teaches && (
         <Card>
@@ -119,13 +119,13 @@ function ModulesTab({ course, teaches }: { course: CourseDetail; teaches: boolea
   );
 }
 
-function ModuleBlock({ courseId, module: m, index, teaches }: { courseId: string; module: Module; index: number; teaches: boolean }) {
+function ModuleBlock({ courseId, module: m, teaches }: { courseId: string; module: Module; teaches: boolean }) {
   const open = isOpen(m.opens_at);
   const items = m.materials.length + m.activities.length;
   return (
     <details open={open} className="group overflow-hidden rounded-md border border-line bg-surface">
       <summary className="flex cursor-pointer list-none items-center gap-3.5 px-[18px] py-4 [&::-webkit-details-marker]:hidden">
-        <span className="w-10 font-mono text-xs text-ink-3">M{index}</span>
+        <span className="w-10 font-mono text-xs text-ink-3">M{m.position}</span>
         <div className="min-w-0">
           <h3 className="text-base font-semibold">{m.title}</h3>
           <p className="text-[12.5px] text-ink-3">

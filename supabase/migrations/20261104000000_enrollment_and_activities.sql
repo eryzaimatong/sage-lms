@@ -278,9 +278,10 @@ grant execute on function public.join_section(text, text), public.set_section_pa
   public.start_quiz(uuid), public.quiz_review(uuid, uuid) to authenticated;
 
 -- ================================================================ demo content
--- Every seeded class gets the demo passcode, and INTE 301 Quiz 1 gets its five questions.
+-- Every seeded class gets a random passcode that nobody knows, so it stays closed until its instructor sets one
+-- (course page, People tab, Change passcode). INTE 301 Quiz 1 also gets its five questions below.
 insert into private.section_passcodes (section_id, passcode_hash)
-select id, extensions.crypt('Sage-2026', extensions.gen_salt('bf')) from public.sections
+select id, extensions.crypt(encode(extensions.gen_random_bytes(12), 'hex'), extensions.gen_salt('bf')) from public.sections
 on conflict (section_id) do nothing;
 
 do $$

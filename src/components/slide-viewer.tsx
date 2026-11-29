@@ -139,7 +139,7 @@ function PdfViewer({ url, notes, downloadUrl, fileName }: { url: string; notes: 
         </div>
       </div>
 
-      <aside className="grid gap-3.5 max-[1180px]:order-3">
+      <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3.5 max-[1180px]:order-3">
         <section className="rounded-md border border-line bg-surface p-5">
           <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-ink-3">Speaker notes · slide {page}</p>
           <p className="whitespace-pre-line text-[13.5px] text-ink-2">{notes[page - 1]?.trim() || "No notes for this slide."}</p>
@@ -187,7 +187,7 @@ function OfficeViewer({ url, notes, downloadUrl, fileName }: { url: string; note
           allowFullScreen
         />
       </div>
-      <aside className="grid gap-3.5">
+      <aside className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3.5">
         <section className="rounded-md border border-line bg-surface p-5">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.09em] text-ink-3">Speaker notes</p>
           {notes.some((n) => n.trim()) ? (

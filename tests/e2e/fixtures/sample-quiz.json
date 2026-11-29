@@ -1,0 +1,10 @@
+{
+  "title": "Quiz 1 · Hardware basics",
+  "timeLimit": 10,
+  "wrong": [2],
+  "questions": [
+    { "prompt": "Which part of a computer runs program instructions?", "choices": ["Monitor", "CPU", "Keyboard", "Printer"], "answer": 1, "why": "The CPU fetches and executes instructions." },
+    { "prompt": "Which of these is an input device?", "choices": ["Speaker", "Projector", "Scanner", "Plotter"], "answer": 2, "why": "A scanner sends data into the computer." },
+    { "prompt": "Which stage of the information processing cycle saves data for later use?", "choices": ["Input", "Output", "Storage"], "answer": 2, "why": "Storage keeps data and programs for later." }
+  ]
+}
