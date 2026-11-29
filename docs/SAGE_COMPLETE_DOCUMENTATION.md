@@ -655,7 +655,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 The migrations were applied to the hosted project in file-name order. To set up a new project, run each file in `supabase/migrations` in that order, either with the Supabase CLI (`supabase db push`) or by pasting each file into the SQL editor. These commands were not run from an empty project during this documentation work, so a first installation should be checked.
 
-Two migrations contain sample data for the author's course load: `20261103000000_block_courses.sql` and the seeding statements in `20261104000000_enrollment_and_activities.sql`. Remove or edit them before using Sage for a different class. The seeded classes receive a shared passcode, which must be changed on every class before real students join.
+Two migrations contain sample data for the author's course load: `20261103000000_block_courses.sql` and the seeding statements in `20261104000000_enrollment_and_activities.sql`. Remove or edit them before using Sage for a different class. The seeded classes receive a random passcode that nobody knows, so each stays closed until its instructor sets a passcode on the People tab.
 
 Create the first administrator once, in the SQL editor:
 
@@ -713,7 +713,7 @@ The following settings are made in Supabase and Vercel and are not stored in the
 | Site URL and redirect URLs | Supabase, Authentication, URL Configuration | Confirmation and reset links are rejected otherwise |
 | Confirm email, or a custom mail service | Supabase, Authentication | The built-in sender is limited to a few messages per hour |
 | Leaked password protection | Supabase, Authentication, Passwords | Rejects passwords found in known leaks. Currently disabled |
-| Class passcodes | The course People tab | The seeded classes share one passcode |
+| Class passcodes | The course People tab | The seeded classes start with a random passcode. Set a known one before students join |
 
 ### 9.5 Backups
 

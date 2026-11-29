@@ -16,13 +16,13 @@
 
 The core functions of Sage work end to end for all three roles. In a real browser, against a real Supabase project, an instructor created modules and uploaded a 61-slide PDF deck, published an assignment and a ten-question timed quiz, and posted an announcement. Students joined with a class code and passcode, read the slides, took the quiz, turned in work and received grades. The instructor graded with a rubric and exported the gradebook, and an administrator invited and re-assigned accounts. The production build, type check and lint pass. The database has row-level security on every table.
 
-The verdict is not COMPLETE for three reasons. Several functions that a general LMS offers are not implemented, most visibly attendance. One security issue must be fixed before the repository is made public (finding F-02). And the application has medium-severity issues in performance, data handling and dependencies that do not stop use but should be resolved (section 5).
+The verdict is not COMPLETE for three reasons. Several functions that a general LMS offers are not implemented, most visibly attendance. One security issue, a demo passcode in the repository (finding F-02), was found and fixed before the repository was made public. And the application has medium-severity issues in performance, data handling and dependencies that do not stop use but should be resolved (section 5).
 
 ### 1.2 Main Findings
 
 | ID | Severity | Finding |
 | --- | --- | --- |
-| F-02 | High | A demo class passcode is committed in a migration and in Git history, and it still opens seven seeded classes whose class codes are public |
+| F-02 | High | A demo class passcode was committed in a migration and in Git history, and it opened seven seeded classes whose class codes are public. Fixed on 29 November 2026 |
 | F-01 | High | The free-tier database pauses after inactivity and takes the whole application down until it is restored |
 | F-03 | Medium | The server code runs in the US East region while the database is in Singapore, which makes form actions take 4 to 8 seconds |
 | F-04 | Medium | A form can stay on its pending label on a local production server (Node.js 24) |
@@ -36,7 +36,7 @@ The audit made small changes to the application and added the browser tests. No 
 
 - The module label on the course page shows the module's own number (Module 4 shows M4) instead of its position in the list, which matches the upload and activity forms (F-14).
 - The side panel of the slide viewer no longer overflows when a file name is long (F-21).
-- The migration that seeds class passcodes no longer contains a known passcode. It now generates a random one. This changes only new installations. The live classes still need new passcodes (F-02).
+- The migration that seeds class passcodes no longer contains a known passcode. It now generates a random one. This changes only new installations. On 29 November 2026 the passcodes of the seven live sample classes were replaced with random values, so the old passcode opens nothing (F-02).
 - Next.js was updated from 15.5.28 to 15.5.29 while investigating finding F-04.
 - Playwright was added as a development dependency, with an `npm run test:e2e` script and the tests in `tests/e2e`.
 - ESLint now ignores the generated `playwright-report` and `test-results` folders, which otherwise produced thousands of unrelated warnings.
@@ -146,7 +146,7 @@ Severity follows the definitions: Critical means data exposure or a blocked core
 
 ### 5.1 High
 
-**F-02. Demo passcode in the repository and in Git history.** Location: `supabase/migrations/20261104000000_enrollment_and_activities.sql`, in the statement that seeds a passcode for every section, and the commit that added it. The seeded passcode still opens all seven BSIT 3-1 sections of the sample course load. Their enrollment is open, and their class codes appear in the README and in the migrations. Impact: once the repository is public, any person who creates a student account could join those classes and read their content. Resolution: set a new passcode on each of the seven sections, replace the literal in the migration with a generated value, and keep the new passcodes out of the repository. Because rotating the passcode makes the old value useless, rewriting Git history is not necessary.
+**F-02. Demo passcode in the repository and in Git history.** Location: `supabase/migrations/20261104000000_enrollment_and_activities.sql`, in the statement that seeds a passcode for every section, and the commit that added it. The seeded passcode still opens all seven BSIT 3-1 sections of the sample course load. Their enrollment is open, and their class codes appear in the README and in the migrations. Impact: once the repository is public, any person who creates a student account could join those classes and read their content. Resolution: set a new passcode on each of the seven sections, replace the literal in the migration with a generated value, and keep the new passcodes out of the repository. Because rotating the passcode makes the old value useless, rewriting Git history is not necessary. Status: resolved on 29 November 2026. The seven passcodes were replaced with random values that nobody knows, and a check against the stored hashes showed that none of the eight classes still accepts the old passcode. The old value remains in the Git history but opens nothing. An instructor who takes over a sample class sets a known passcode on its People tab.
 
 **F-01. Free-tier database pauses after inactivity.** Location: the Supabase project settings, not the code. On 19 November 2026 the site was down because the project had been paused; the pages loaded but sign-in and every data request failed. The project was restored from the Supabase tools and no data was lost. Impact: the application is unavailable until someone restores the project. Resolution: use the site at least weekly, add a scheduled request, or move to a paid plan. The documentation explains how to restore the project.
 
@@ -172,7 +172,7 @@ Severity follows the definitions: Critical means data exposure or a blocked core
 | F-13 | There are no unit tests and no continuous integration workflow. `package.json` has no `engines` field | Repository root | Add a CI job that runs lint, build and the public browser tests |
 | F-14 | The module label on the course page used the list position instead of the module number | `courses/[id]/page.tsx` | Fixed during the audit |
 | F-15 | The GitHub repository is not connected to Vercel, so deployments are manual | Vercel project settings | Connect the repository |
-| F-16 | Every commit in the history carries the author's personal email address, which becomes public with the repository | Git history | Decide whether to keep it. Setting a GitHub no-reply address protects future commits only |
+| F-16 | Every commit in the history carries the author's personal email address, which becomes public with the repository | Git history | The author chose to keep the history as it is. Setting a GitHub no-reply address protects future commits only |
 | F-17 | No course page edits a course's title, units or description after creation | `courses/` | Add an edit form |
 | F-18 | Accessibility was checked only through the color contrast review that preceded this audit and through visible labels in the browser tests. No screen reader test, keyboard-only test, automated accessibility scan or tablet-width test was run | | Run an automated scan and a keyboard test |
 | F-19 | Quiz labels read "1 points" and "1 pts" for a single point | `quiz-runner.tsx`, `activities/[id]/page.tsx` | Use the singular for one point |
@@ -214,20 +214,20 @@ Weaker points are the missing edit form for a course (F-17), the notification st
 
 ## 9. Repository Review
 
-The repository https://github.com/eryzaimatong/sage-lms has two branches, main and setup/foundation, and eleven commits. It was private when it was reviewed.
+The repository https://github.com/eryzaimatong/sage-lms had two branches, main and setup/foundation, and eleven commits when it was reviewed, and it was private.
 
 | Check | Result |
 | --- | --- |
 | Environment files in the history | Only `.env.example`, which holds placeholders. `.env.local` was never committed and is ignored |
 | Keys and tokens in the history | No service-role key, access token, private key or cloud token. The one match for a JSON web token pattern was a package integrity hash |
-| Passwords in the history | One: the seeded demo passcode (F-02) |
+| Passwords in the history | One: the seeded demo passcode (F-02). It was rotated and no longer works |
 | Personal data in the files | No student records or email addresses. The author's name is intended |
 | Personal data in commit metadata | The author's personal email address on every commit (F-16) |
 | Uploaded files and exports | None in the repository. `.vercelignore` keeps `.env` files out of deployments |
 | Large or private assets | None. The only binary assets are fonts, one demonstration PDF, the screenshots and the test fixtures |
 | `.gitignore` | Covers dependencies, build output, environment files, test output and private test inputs |
 
-The repository must not be made public until F-02 is resolved. Two older Word files in `docs`, dated 1 November and marked as version 0.1 before testing, are not tracked and were left untouched.
+F-02 was resolved before publication. Two older Word files in `docs`, dated 1 November and marked as version 0.1 before testing, are not tracked and were left untouched.
 
 ## 10. Limitations of This Audit
 
@@ -242,7 +242,7 @@ The repository must not be made public until F-02 is resolved. Two older Word fi
 
 ## 11. Recommendations
 
-1. Resolve F-02 before publishing: set new passcodes on the seven sample sections and remove the literal from the migration.
+1. Set known passcodes on the sample classes when an instructor takes each one over (People tab), because they now have random passcodes.
 2. Set the Vercel function region to Singapore (F-03), then redeploy and measure again.
 3. Prevent the free-plan pause (F-01) by regular use or a paid plan, and enable leaked password protection (F-09).
 4. Run `npm audit fix` and plan the upgrade to Next.js 16 (F-05).
