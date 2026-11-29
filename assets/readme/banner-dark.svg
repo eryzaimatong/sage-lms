@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Sage. Next.js · TypeScript · Supabase · Playwright. one place for the whole class">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17122E"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9B8CFF"/><stop offset="1" stop-color="#FF7AA8"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7AA8" stop-opacity=".28"/><stop offset="1" stop-color="#9B8CFF" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+.name{font-size:54px;font-weight:700;fill:#F0EEFA;letter-spacing:-1px}
+.role{font-size:19px;fill:#B8B5D6;letter-spacing:.5px}
+.tag{font-size:26px;font-style:italic;fill:url(#ln)}
+.line{fill:none;stroke:url(#ln);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3s ease-out .3s forwards}
+.l2{animation-delay:.8s;opacity:.55}.l3{animation-delay:1.3s;opacity:.45}
+.d{fill:#9B8CFF;opacity:0;animation:pop .6s ease-out forwards}
+.d2{opacity:0;animation:pop2 .6s ease-out .2s forwards}
+.bar{opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(.2);animation:rise .8s ease-out forwards}
+.bolt{opacity:0;animation:pop2 .8s ease-out 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:.55}}
+@keyframes pop2{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.line{animation:none;stroke-dashoffset:0}.d{animation:none;opacity:.55}.d2,.bolt{animation:none;opacity:1}.bar{animation:none;opacity:1;transform:none}}
+</style>
+<rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+<g><line x1="720" y1="60" x2="1140" y2="60" stroke="#2A2447" stroke-width="1"/><line x1="720" y1="104" x2="1140" y2="104" stroke="#2A2447" stroke-width="1"/><line x1="720" y1="148" x2="1140" y2="148" stroke="#2A2447" stroke-width="1"/><line x1="720" y1="192" x2="1140" y2="192" stroke="#2A2447" stroke-width="1"/><line x1="720" y1="236" x2="1140" y2="236" stroke="#2A2447" stroke-width="1"/><line x1="720" y1="280" x2="1140" y2="280" stroke="#2A2447" stroke-width="1"/><rect x="740" y="236" width="46" height="40" rx="8" fill="url(#ln)" class="bar" style="animation-delay:0.00s"/><rect x="806" y="206" width="46" height="70" rx="8" fill="url(#ln)" class="bar" style="animation-delay:0.25s"/><rect x="872" y="181" width="46" height="95" rx="8" fill="url(#ln)" class="bar" style="animation-delay:0.50s"/><rect x="938" y="146" width="46" height="130" rx="8" fill="url(#ln)" class="bar" style="animation-delay:0.75s"/><rect x="1004" y="126" width="46" height="150" rx="8" fill="url(#ln)" class="bar" style="animation-delay:1.00s"/><rect x="1070" y="91" width="46" height="185" rx="8" fill="url(#ln)" class="bar" style="animation-delay:1.25s"/><polyline class="line" points="763.0,218.0 829.0,188.0 895.0,163.0 961.0,128.0 1027.0,108.0 1093.0,73.0"/><circle cx="1093.0" cy="73.0" r="7" fill="url(#ln)"/></g>
+<text x="64" y="128" class="name">Sage</text>
+<text x="66" y="172" class="role">Next.js · TypeScript · Supabase · Playwright</text>
+<rect x="66" y="196" width="72" height="4" rx="2" fill="url(#ln)"/>
+<text x="66" y="248" class="tag">one place for the whole class</text>
+</svg>
